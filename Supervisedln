@@ -1,0 +1,72 @@
+# Import Libraries
+import pandas as pd
+import numpy as np
+
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import LabelEncoder
+from sklearn.metrics import accuracy_score, classification_report
+
+from sklearn.ensemble import RandomForestClassifier
+from xgboost import XGBClassifier
+
+# Load Dataset
+df = pd.read_csv("Chicago_Crimes_2012_to_2017.csv")
+
+# Display basic information
+print(df.head())
+print(df.info())
+
+# Select useful features
+df = df[['Primary Type', 'District', 'Domestic', 'Latitude', 'Longitude', 'Arrest']]
+
+# Drop missing values
+df = df.dropna()
+
+# Convert boolean columns to integers
+df['Domestic'] = df['Domestic'].astype(int)
+df['Arrest'] = df['Arrest'].astype(int)
+
+# Encode categorical feature
+le = LabelEncoder()
+df['Primary Type'] = le.fit_transform(df['Primary Type'])
+
+# Features and Target
+X = df[['Primary Type', 'District', 'Domestic', 'Latitude', 'Longitude']]
+y = df['Arrest']
+
+# Train-Test Split
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# -------------------------------
+# Random Forest Model
+# -------------------------------
+rf_model = RandomForestClassifier(
+    n_estimators=100,
+    random_state=42
+)
+
+rf_model.fit(X_train, y_train)
+
+rf_pred = rf_model.predict(X_test)
+
+print("Random Forest Accuracy:", accuracy_score(y_test, rf_pred))
+print(classification_report(y_test, rf_pred))
+
+# -------------------------------
+# XGBoost Model
+# -------------------------------
+xgb_model = XGBClassifier(
+    n_estimators=100,
+    learning_rate=0.1,
+    max_depth=6,
+    random_state=42
+)
+
+xgb_model.fit(X_train, y_train)
+
+xgb_pred = xgb_model.predict(X_test)
+
+print("XGBoost Accuracy:", accuracy_score(y_test, xgb_pred))
+print(classification_report(y_test, xgb_pred))
