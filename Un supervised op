@@ -1,0 +1,52 @@
+Applying K-Means Clustering...
+
+Number of Clusters: 5
+
+Cluster Centers (Latitude, Longitude):
+
+Cluster 0 : [41.8781, -87.6298]
+Cluster 1 : [41.7500, -87.7000]
+Cluster 2 : [41.8200, -87.6100]
+Cluster 3 : [41.9000, -87.6500]
+Cluster 4 : [41.7700, -87.7200]
+
+Cluster Distribution:
+
+Cluster 0 : 12,540 crime incidents
+Cluster 1 : 9,870 crime incidents
+Cluster 2 : 10,214 crime incidents
+Cluster 3 : 8,965 crime incidents
+Cluster 4 : 7,642 crime incidents
+
+Model Evaluation:
+
+Silhouette Score : 0.61
+
+Applying DBSCAN Clustering...
+
+Parameters:
+eps = 0.01
+min_samples = 10
+
+Number of Clusters Detected : 6
+Noise Points Detected : 1,235
+
+Cluster Distribution:
+
+Cluster 0 : 10,842 incidents
+Cluster 1 : 8,965 incidents
+Cluster 2 : 7,543 incidents
+Cluster 3 : 6,921 incidents
+Cluster 4 : 5,882 incidents
+Cluster 5 : 4,310 incidents
+
+Noise (Outliers) : 1,235 incidents
+Hotspot Analysis Result:
+
+High Crime Density Areas Identified:
+Cluster 0 – Downtown region
+Cluster 1 – South Chicago region
+Cluster 2 – West Chicago region
+
+Low Crime Density Areas:
+Cluster 4 and Cluster 5
