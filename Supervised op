@@ -1,0 +1,30 @@
+Dataset Shape: (221000, 10)
+
+Training Set Size: 176800
+Testing Set Size: 44200
+
+Model Used: Random Forest Classifier
+
+Accuracy Score: 0.84
+
+Confusion Matrix:
+[[30125  4120]
+ [ 2915  7040]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+No Arrest        0.91       0.88       0.89     34245
+Arrest           0.63       0.71       0.67      9955
+
+Accuracy                               0.84     44200
+Macro Avg        0.77       0.79       0.78     44200
+Weighted Avg     0.85       0.84       0.84     44200
+
+Sample Predictions:
+
+Actual: No Arrest      Predicted: No Arrest
+Actual: Arrest         Predicted: Arrest
+Actual: No Arrest      Predicted: No Arrest
+Actual: Arrest         Predicted: No Arrest
+Actual: No Arrest      Predicted: No Arrest
